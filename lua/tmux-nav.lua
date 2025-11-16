@@ -1,5 +1,9 @@
 local M = {}
 
+---@alias Direction "h" | "j" | "k" | "l"
+
+---Navigate between Neovim windows and tmux panes
+---@param direction Direction
 local function tmux_navigate(direction)
   local vim_direction = ({ h = "h", j = "j", k = "k", l = "l" })[direction]
   local tmux_direction = ({ h = "L", j = "D", k = "U", l = "R" })[direction]
@@ -12,6 +16,9 @@ local function tmux_navigate(direction)
   end
 end
 
+---Resize Neovim windows and tmux panes
+---@param direction Direction
+---@param amount number
 local function tmux_resize(direction, amount)
   local vim_resize = ({ h = "-", j = "-", k = "+", l = "+" })[direction]
   local vim_axis = ({ h = "vertical", j = "", k = "", l = "vertical" })[direction]
@@ -34,6 +41,27 @@ local function tmux_resize(direction, amount)
   end
 end
 
+---@class Keybind
+---@field [1] string Keymap
+---@field [2] Direction Direction
+
+---@class SwitchWindowConfig
+---@field enabled? boolean Enable window switching (default: true)
+---@field modes? string[] Vim modes (default: { "n", "i", "v", "x", "s" })
+---@field keybinds? Keybind[] Keybindings for navigation
+
+---@class ResizeConfig
+---@field enabled? boolean Enable window resizing (default: false)
+---@field modes? string[] Vim modes (default: { "n" })
+---@field amount? number Resize amount (default: 2)
+---@field keybinds? Keybind[] Keybindings for resizing
+
+---@class TmuxNavConfig
+---@field switch_window? SwitchWindowConfig
+---@field resize? ResizeConfig
+
+---Setup tmux navigation
+---@param opts? TmuxNavConfig
 function M.setup(opts)
   opts = opts or {}
   
