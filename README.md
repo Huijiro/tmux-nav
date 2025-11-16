@@ -16,7 +16,7 @@ Using [lazy.nvim](https://github.com/folke/lazy.nvim):
 
 ```lua
 {
-  "username/tmux-nav.nvim", -- Replace 'username' with your GitHub username
+  "Huijiro/tmux-nav.nvim",
   config = function()
     require("tmux-nav").setup()
   end
